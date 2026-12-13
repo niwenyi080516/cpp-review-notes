@@ -55,6 +55,22 @@
     padding:10px 14px;margin:12px 0}
   .quick{margin-top:22px}
   .quick table td:first-child{color:var(--red);font-weight:600;white-space:nowrap}
+  .quiz{margin-top:24px}
+  .quiz h3.quiz-title{color:#7c3aed}
+  .q{background:#faf8ff;border:1px solid #ece5fb;border-radius:10px;padding:12px 16px;margin:10px 0}
+  .q .stem{font-weight:600}
+  .q ol.opts{margin:6px 0 0;padding-left:24px;list-style:upperalpha}
+  .q ol.opts li{padding:1px 0;font-size:14px}
+  .q .fill{color:#7c3aed;font-weight:700;letter-spacing:2px}
+  .lvl{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;
+    margin-right:8px;vertical-align:1px}
+  .lvl.b{background:#e8f7f1;color:#0f8a68}
+  .lvl.m{background:#fff5e0;color:#b26a00}
+  details.ans{margin-top:8px}
+  details.ans summary{cursor:pointer;color:#7c3aed;font-size:13px;font-weight:600;outline:none}
+  details.ans .abd{margin-top:6px;background:#fff;border:1px dashed #d8cff0;border-radius:6px;
+    padding:8px 12px;font-size:14px;color:#444}
+  details.ans .abd b{color:var(--green)}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:30px}
   .back{display:inline-block;margin-top:10px;color:var(--sub);font-size:13px;text-decoration:none}
   @media print{body{background:#fff}.toc{display:none}section.chapter{box-shadow:none;break-inside:avoid}}
@@ -150,6 +166,36 @@
   <div class="pit-item"><b>⑭ %s 遇空格即停</b>：<code>scanf("%s",str)</code> 输入 "How are you" 只读入 "How"。<span class="fix">→ 读整行用 <code>gets</code> 或 <code>cin.getline</code>。</span></div>
   <div class="pit-item"><b>⑮ 字符串直接比较</b>：<code>if(str1&gt;str2)</code> 比较的是地址不是内容。<span class="fix">→ 用 <code>strcmp(str1,str2)&gt;0</code>。</span></div>
   <div class="pit-item"><b>⑯ 目标数组空间不足</b>：<code>strcat/strcpy</code> 时字符数组 1 不够大导致溢出。<span class="fix">→ 目标数组必须足够大以容纳结果。</span></div>
+  <div class="quiz">
+  <h3 class="quiz-title">四、练习题（基础 + 中档）</h3>
+  <div class="q"><div class="stem"><span class="lvl b">基础</span>1. <code>int a[10];</code> 中最后一个元素的下标是（　）。</div>
+    <ol class="opts"><li>10</li><li>9</li><li>1</li><li>11</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br>下标从 0 开始，a[10] 的 10 个元素是 a[0]~a[9]；a[10] 属于越界访问。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl b">基础</span>2. 下列数组定义正确的是（　）。</div>
+    <ol class="opts"><li>int n=5; int a[n];</li><li>int a[5]={1,2,3,4,5,6};</li><li>int a[]={1,2,3,4,5};</li><li>int a[0];</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：C</b><br>A 数组长度不能是变量；B 初值个数超过长度；D 长度不能为 0；C 对全部元素赋初值可省略长度。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl b">基础</span>3. 字符串常量 <code>"China"</code> 在内存中占用的字节数是（　）。</div>
+    <ol class="opts"><li>5</li><li>6</li><li>4</li><li>10</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br>5 个字符加上系统自动添加的结束标志 <code>'\0'</code>，共 6 字节；但 strlen 结果为 5。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl b">基础</span>4. C 风格字符串的结束标志是（　）。</div>
+    <ol class="opts"><li>'\0'</li><li>'\n'</li><li>空格</li><li>0 个字符</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：A</b><br>字符串以 <code>'\0'</code>（ASCII 码 0）作为结束标志；输出时遇到它即停止，且它本身不输出。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl m">中档</span>5. <code>int a[]={1,2,3,4,5};</code> 则 <code>sizeof(a)</code> 的值是（　）。</div>
+    <ol class="opts"><li>5</li><li>20</li><li>10</li><li>不确定</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br>共 5 个 int，每个 4 字节，sizeof(a)=5*4=20。若写成指针 <code>int *p=a</code>，sizeof(p) 则是指针大小（如 8）。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl m">中档</span>6. <code>char a[5]={'C','h','i','n','a'};</code>（即无 '\0'）关于 a 的说法正确的是（　）。</div>
+    <ol class="opts"><li>它是字符串 "China"</li><li>它不是字符串</li><li>长度是 6</li><li>编译错误</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br>没有 <code>'\0'</code> 结尾的字符数组只是普通字符数组，不是字符串；用 %s 输出会一直读到内存中偶然出现的 0，很危险。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl m">中档</span>7. <code>int a[3][4];</code> 共有多少个元素？行下标、列下标的合法范围分别是（　）。</div>
+    <ol class="opts"><li>12 个；行 0~3，列 0~4</li><li>12 个；行 0~2，列 0~3</li><li>7 个；行 1~3，列 1~4</li><li>3 个；行 0~2</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br>3 行 4 列共 12 个元素，按下标从 0 计：行 0~2，列 0~3，不存在 a[3][4]。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl m">中档</span>8. 折半查找能够正确工作的前提是（　）。</div>
+    <ol class="opts"><li>数组无序</li><li>数组已按关键字排序</li><li>数组元素为字符</li><li>数组长度大于 100</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br>折半查找每次取中间元素比较并缩小一半区间，必须建立在已排序的基础上；low 初值应为 0。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl m">中档</span>9. 对 n 个元素做冒泡排序，需要的趟数是（　）。</div>
+    <ol class="opts"><li>n</li><li>n-1</li><li>n/2</li><li>n*n</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br>冒泡排序共进行 n-1 趟，第 i 趟比较 n-i-1 次；选择排序同样需要 n-1 趟。</div></details></div>
+  </div>
 </section>
 
 <!-- ==================== 第6章 ==================== -->
@@ -208,6 +254,36 @@
   <div class="pit-item"><b>⑧ 想用 return 返回多个值</b>：return 只能返回一个值。<span class="fix">→ 用全局变量、指针/引用参数，或返回结构体。</span></div>
   <div class="pit-item"><b>⑨ 局部变量与全局变量同名</b>：误以为修改的是全局。<span class="fix">→ 局部优先，遮蔽全局。</span></div>
   <div class="pit-item"><b>⑩ static 局部变量理解错</b>：以为每次调用都重新赋初值。<span class="fix">→ 只在编译时赋初值一次，值在多次调用间保留。</span></div>
+  <div class="quiz">
+  <h3 class="quiz-title">四、练习题（基础 + 中档）</h3>
+  <div class="q"><div class="stem"><span class="lvl b">基础</span>1. 关于函数，下列说法<b>错误</b>的是（　）。</div>
+    <ol class="opts"><li>函数是程序的基本单位</li><li>程序至少有一个 main 函数</li><li>其他函数可以调用 main 函数</li><li>函数之间可以互相调用</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：C</b><br>main 函数由系统调用，其他函数不能调用 main；所有函数定义都是平行、独立的。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl b">基础</span>2. 在函数定义时括号内的变量称为（　），调用时括号内的参数称为（　）。</div>
+    <ol class="opts"><li>实参，形参</li><li>形参，实参</li><li>都是形参</li><li>都是实参</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br>形参在函数定义时声明，实参在调用时传入；实参与形参个数相等、类型匹配、按顺序一一对应。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl b">基础</span>3. 对于不带返回值的函数，应当把函数类型定义为（　）。</div>
+    <ol class="opts"><li>int</li><li>void</li><li>float</li><li>auto</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br>void 表示空类型，函数体内不应出现 <code>return 表达式;</code>（可写空 <code>return;</code>）。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl b">基础</span>4. 函数间传递数据的常用方式不包括（　）。</div>
+    <ol class="opts"><li>参数</li><li>返回值</li><li>全局变量</li><li>注释</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：D</b><br>三种方式是：形参与实参、return 返回值、全局变量。注释不参与数据传递。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl m">中档</span>5. <code>void swap(int x,int y){int t; t=x; x=y; y=t;}</code>，调用 <code>swap(a,b)</code> 后（　）。</div>
+    <ol class="opts"><li>a、b 交换</li><li>a、b 不变</li><li>编译错误</li><li>a、b 变为 0</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br>值传递时形参是实参的副本，交换的是副本，不影响实参。若要真正交换须用指针或引用参数。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl m">中档</span>6. 数组名作为函数实参时，传递的是（　）。</div>
+    <ol class="opts"><li>数组所有元素的值</li><li>数组元素个数</li><li>数组首地址</li><li>数组长度</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：C</b><br>传的是首地址（传址），形参数组不另分配内存，形参数组元素的变化会直接影响实参数组。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl m">中档</span>7. 读程序：<code>int f(){ static int c=3; return ++c; }</code>，连续调用 f() 三次，返回值依次是（　）。</div>
+    <ol class="opts"><li>4 4 4</li><li>4 5 6</li><li>3 3 3</li><li>4 5 5</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br>静态局部变量只在编译时赋初值一次，其值的改变在多次调用间保留：第一次 4，第二次 5，第三次 6。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl m">中档</span>8. 一个问题可用递归解决，<b>不需要</b>的条件是（　）。</div>
+    <ol class="opts"><li>后一部分与原问题类似</li><li>后一部分是原问题的简化</li><li>必须有递归结束条件</li><li>必须使用全局变量</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：D</b><br>递归三要素：问题可分解且性质相同、规模缩小、有明确的递归终止条件；与全局变量无关。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl m">中档</span>9. 若有全局变量 <code>int a=3;</code>，函数内又定义 <code>int a=8;</code>，则函数内使用 a 时（　）。</div>
+    <ol class="opts"><li>使用全局的 3</li><li>使用局部的 8</li><li>编译错误</li><li>结果不确定</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br>局部变量与全局变量同名时局部变量优先（遮蔽全局）；不同函数中的同名局部变量互不干扰。</div></details></div>
+  </div>
 </section>
 
 <!-- ==================== 第7章 ==================== -->
@@ -277,6 +353,36 @@
   <div class="pit-item"><b>⑫ malloc 参数单位</b>：写 <code>malloc(n)</code> 只申请 n 个字节。<span class="fix">→ 用 <code>n*sizeof(int)</code>。</span></div>
   <div class="pit-item"><b>⑬ new/delete 不配对</b>：<code>new int[5]</code> 用 <code>delete p</code> 释放，或忘记释放。<span class="fix">→ 单个用 delete，数组用 <code>delete[]</code>；new 与 delete 成对出现。</span></div>
   <div class="pit-item"><b>⑭ 把 new 得到的指针当数组名</b>：p 只是首地址，无数组大小信息。<span class="fix">→ 需另存长度。</span></div>
+  <div class="quiz">
+  <h3 class="quiz-title">四、练习题（基础 + 中档）</h3>
+  <div class="q"><div class="stem"><span class="lvl b">基础</span>1. 关于指针，下列说法正确的是（　）。</div>
+    <ol class="opts"><li>指针就是整数</li><li>指针即地址，指向内存块的首地址</li><li>指针不能赋值</li><li>指针一定占 1 字节</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br>指针保存内存地址；地址值虽是整数，但不能用整型表示（语义不同）。指针大小与平台有关（32 位 4 字节、64 位 8 字节）。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl b">基础</span>2. 让指针 p 指向整型变量 x，正确的写法是（　）。</div>
+    <ol class="opts"><li>int p = &amp;x;</li><li>int *p = x;</li><li>int *p = &amp;x;</li><li>*p = &amp;x;</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：C</b><br><code>int *p = &amp;x;</code> 等价于先声明 <code>int *p;</code> 再 <code>p=&amp;x;</code>；用 <code>*p</code> 访问 x 的值。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl b">基础</span>3. 运算符 &amp; 和 * 的关系是（　）。</div>
+    <ol class="opts"><li>完全相同</li><li>互为逆运算</li><li>都是取地址</li><li>都是取值</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br><code>&amp;</code> 取地址，<code>*</code> 取指针所指变量，二者互逆：<code>&amp;*p == p</code>，<code>*&amp;a == a</code>。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl b">基础</span>4. C++ 中表示空指针、推荐使用的字面量是（　）。</div>
+    <ol class="opts"><li>NULL</li><li>0</li><li>nullptr</li><li>void</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：C</b><br>0、NULL、nullptr 等价，C++ 推荐用 nullptr；使用指针前必须赋有效地址或空指针。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl m">中档</span>5. 声明 <code>int *p1, p2;</code> 后，正确的是（　）。</div>
+    <ol class="opts"><li>p1、p2 都是指针</li><li>p1 是指针，p2 是 int</li><li>p1 是 int，p2 是指针</li><li>编译错误</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br><code>*</code> 优先与变量名结合，所以只有 p1 是指针，p2 是普通 int。要都声明为指针须写 <code>int *p1, *p2;</code>。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl m">中档</span>6. <code>short v[4], *p=v;</code>（short 占 2 字节），则 <code>p+2</code> 的地址相比 p 偏移（　）。</div>
+    <ol class="opts"><li>2 字节</li><li>4 字节</li><li>8 字节</li><li>1 字节</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br>指针加减整数时，单位是基类型的字节数：<code>p+2</code> 偏移 2*sizeof(short)=4 字节，指向 v[2]。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl m">中档</span>7. <code>int a[5]={1,2,3,4,5}, *p=a;</code>，则 <code>*(p+2)</code> 的值是（　）。</div>
+    <ol class="opts"><li>1</li><li>2</li><li>3</li><li>4</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：C</b><br>p 指向 a[0]，p+2 指向 a[2]，其值为 3；等价写法还有 <code>p[2]</code>、<code>*(a+2)</code>、<code>a[2]</code>。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl m">中档</span>8. 要定义「指向含 3 个 int 元素的一维数组的指针」，正确的是（　）。</div>
+    <ol class="opts"><li>int *p[3];</li><li>int (*p)[3];</li><li>int p[3];</li><li>int **p;</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br><code>int (*p)[3]</code> 是数组指针；<code>int *p[3]</code> 是含 3 个指针元素的指针数组，圆括号位置决定含义。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl m">中档</span>9. 用 <code>int *p = new int[5];</code> 申请数组，使用完毕后正确的释放方式是（　）。</div>
+    <ol class="opts"><li>delete p;</li><li>delete[] p;</li><li>free(p);</li><li>delete p[5];</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br>new 与 delete 必须配对：单个对象用 <code>delete p;</code>，数组必须用 <code>delete[] p;</code>，方括号内为空。</div></details></div>
+  </div>
 </section>
 
 <!-- ==================== 第8章 ==================== -->
@@ -346,6 +452,36 @@
   <div class="pit-item"><b>⑨ 传值想修改实参</b>：<code>void copy(date s, date d){ d=s; }</code> 无法改变实参 d；<code>GetAve(Student s)</code> 中 <code>s.m_ave</code> 的修改不会传回主函数。<span class="fix">→ 用指针、引用参数，或把结果作为返回值赋回。</span></div>
   <div class="pit-item"><b>⑩ 误认为 typedef 创建新类型</b>：只是别名。<span class="fix">→ <code>typedef struct date Date;</code> 中 Date 是 struct date 的同义词。</span></div>
   <div class="pit-item"><b>⑪ 枚举值算错</b>：默认从 0 开始；部分赋值时后续依次递增。<span class="fix">→ 逐项核对，如 <code>{cat, lynx=10, puma, tiger}</code> 得 0、10、11、12。</span></div>
+  <div class="quiz">
+  <h3 class="quiz-title">四、练习题（基础 + 中档）</h3>
+  <div class="q"><div class="stem"><span class="lvl b">基础</span>1. 定义结构体类型使用的关键字是（　）。</div>
+    <ol class="opts"><li>enum</li><li>struct</li><li>class</li><li>union</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br><code>struct</code> 定义结构体；<code>enum</code> 定义枚举。结构体定义末尾必须有分号。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl b">基础</span>2. 关于结构体定义，下列说法正确的是（　）。</div>
+    <ol class="opts"><li>定义时就分配内存</li><li>定义只是创建类型，不分配内存</li><li>成员必须是同一类型</li><li>成员名不能与变量同名</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br>定义结构体仅描述组成、创建类型，不分配内存；只有声明结构体变量时才分配内存。成员可以是不同类型。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl b">基础</span>3. 若有 <code>struct card a, *p=&amp;a;</code>，访问成员 face 的<b>错误</b>写法是（　）。</div>
+    <ol class="opts"><li>a.face</li><li>p-&gt;face</li><li>(*p).face</li><li>a-&gt;face</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：D</b><br>结构变量用成员运算符 <code>.</code>，结构指针用 <code>-&gt;</code>；<code>p-&gt;face</code> 等价 <code>(*p).face</code>。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl b">基础</span>4. 关于结构体的输入输出，正确的是（　）。</div>
+    <ol class="opts"><li>可直接 cin &gt;&gt; a 整体输入</li><li>可直接 cout &lt;&lt; a 整体输出</li><li>必须逐成员输入输出</li><li>只能用 printf 整体输出</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：C</b><br>结构体不能作为整体输入输出，必须对各个成员分别处理；但同类型结构变量之间可以整体赋值。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl m">中档</span>5. 关于结构体成员，下列说法正确的是（　）。</div>
+    <ol class="opts"><li>可以包含自身类型的实例</li><li>不能包含指向自身的指针</li><li>可以包含指向自身的指针</li><li>成员不能是数组</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：C</b><br>结构不能包含自身的实例（会无限嵌套），但可以包含指向自身的指针，如 <code>struct Node *next;</code>（链表的基础）。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl m">中档</span>6. <code>enum level { cat, lynx=10, puma, tiger };</code> 中 puma 的值是（　）。</div>
+    <ol class="opts"><li>1</li><li>10</li><li>11</li><li>12</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：C</b><br>默认从 0 递增：cat=0；给 lynx 显式赋 10 后，其后的常量依次递增，故 puma=11，tiger=12。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl m">中档</span>7. 读程序：<code>struct P{int x;}; P a{3}; P *p=&amp;a; p-&gt;x=5;</code>，则 a.x 的值是（　）。</div>
+    <ol class="opts"><li>3</li><li>5</li><li>8</li><li>编译错误</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br>p 指向 a，<code>p-&gt;x=5</code> 等价于 <code>a.x=5</code>，通过指针修改了原结构变量的成员。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl m">中档</span>8. 把整个结构体按值传给函数（如 <code>void f(Student s)</code>），函数内修改 s 的成员后（　）。</div>
+    <ol class="opts"><li>实参被修改</li><li>实参不变</li><li>编译错误</li><li>结果不确定</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br>按值传递会复制一份结构体，函数内修改的是副本，不影响实参。若要修改实参须传指针或引用。</div></details></div>
+  <div class="q"><div class="stem"><span class="lvl m">中档</span>9. 与 C 语言相比，C++ 结构体的新特性是（　）。</div>
+    <ol class="opts"><li>成员必须是基本类型</li><li>可以包含成员函数</li><li>不能定义数组成员</li><li>必须使用 typedef</li></ol>
+    <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br>C++ 结构体除成员变量外还可以有成员函数，调用如 <code>dt.show();</code>；C 的结构体只能含数据成员。</div></details></div>
+  </div>
 </section>
 
 <!-- ==================== 速查表 ==================== -->
