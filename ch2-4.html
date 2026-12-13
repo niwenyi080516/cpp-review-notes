@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++ 第2~4章 知识点与易错点总结</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1f2430; --sub:#5b6472;
+    --line:#e3e7ee; --blue:#2563eb; --blue-bg:#eef4ff;
+    --green:#0f8a68; --green-bg:#e8f7f1;
+    --red:#c62828; --red-bg:#fdecec; --amber:#b26a00; --amber-bg:#fff5e0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+    line-height:1.75;font-size:15px;}
+  .wrap{max-width:980px;margin:0 auto;padding:34px 22px 70px;}
+  header.hero{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;
+    border-radius:16px;padding:30px 32px;box-shadow:0 8px 24px rgba(37,99,235,.18)}
+  header.hero h1{margin:0 0 8px;font-size:27px;letter-spacing:.5px}
+  header.hero p{margin:4px 0 0;opacity:.92;font-size:14px}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .tags span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+    padding:3px 11px;border-radius:99px;font-size:12px}
+  .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:22px 0 8px}
+  .toc a{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;text-decoration:none;color:var(--ink);transition:.15s}
+  .toc a:hover{border-color:var(--blue);transform:translateY(-2px)}
+  .toc b{display:block;color:var(--blue);font-size:15px}
+  .toc small{color:var(--sub)}
+  section.chapter{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:26px 28px;margin-top:22px;box-shadow:0 2px 10px rgba(20,30,60,.04)}
+  h2{font-size:21px;margin:0 0 4px;padding-bottom:12px;border-bottom:2px solid var(--line)}
+  h2 .no{display:inline-block;background:var(--blue);color:#fff;border-radius:8px;
+    padding:1px 10px;font-size:16px;margin-right:9px;vertical-align:2px}
+  h3{font-size:16px;margin:22px 0 10px;color:var(--blue)}
+  h3.pit{color:var(--red)}
+  ul,ol{margin:8px 0;padding-left:22px}
+  li{margin:5px 0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#f0f4fa;color:var(--sub);font-weight:600}
+  code{background:#f2f4f8;color:#b0194b;padding:1px 5px;border-radius:5px;
+    font-family:Consolas,"Courier New",monospace;font-size:13px}
+  .note{background:var(--blue-bg);border-left:4px solid var(--blue);padding:10px 14px;
+    border-radius:0 8px 8px 0;margin:12px 0}
+  .pit-item{background:var(--red-bg);border-left:4px solid var(--red);border-radius:0 8px 8px 0;
+    padding:10px 14px;margin:10px 0}
+  .pit-item b{color:var(--red)}
+  .pit-item .fix{color:var(--green);font-weight:600}
+  .key{background:var(--green-bg);border-left:4px solid var(--green);border-radius:0 8px 8px 0;
+    padding:10px 14px;margin:12px 0}
+  .quick{margin-top:22px}
+  .quick table td:first-child{color:var(--red);font-weight:600;white-space:nowrap}
+  footer{text-align:center;color:var(--sub);font-size:12px;margin-top:30px}
+  @media print{body{background:#fff}.toc{display:none}section.chapter{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>C++ 程序设计 · 第 2~4 章 知识点与易错点总结</h1>
+  <p>依据课程组课件整理 · 第2章 程序设计高级语言C++ / 第3章 数据类型、运算符和表达式 / 第4章 程序流程控制</p>
+  <div class="tags"><span>知识点梳理</span><span>易错点警示</span><span>速查表</span><span>考试复习版</span></div>
+</header>
+
+<nav class="toc">
+  <a href="#ch2"><b>第 2 章</b><small>程序设计高级语言C++ · 导读与算法</small></a>
+  <a href="#ch3"><b>第 3 章</b><small>数据类型、运算符和表达式</small></a>
+  <a href="#ch4"><b>第 4 章</b><small>程序流程控制</small></a>
+  <a href="#quick"><b>速查表</b><small>跨章节高频易错点</small></a>
+</nav>
+
+<!-- ==================== 第2章 ==================== -->
+<section class="chapter" id="ch2">
+  <h2><span class="no">第2章</span>程序设计高级语言 C++（导读）</h2>
+
+  <h3>一、核心知识点</h3>
+  <p><b>1. 从 C 到 C++</b></p>
+  <ul>
+    <li>C 是<strong>结构化 / 面向过程</strong>语言：功能分解、逐步求精，程序 = 函数（模块）+ 函数调用。</li>
+    <li>C++ 是<strong>面向对象</strong>语言：对象与类、抽象与封装、数据隐藏、继承与重用、多态、模板。C++ 兼容 C，是"带类的 C"（1983 年正式定名）。</li>
+    <li>C++ 标准：ISO/IEC 14882:1998 → 2003 → 2011 → 2014。</li>
+    <li>C 语言特点：简洁紧凑、运算符丰富、数据类型丰富、可移植、执行效率高、可直接访问物理地址（高级+低级双重特性）。</li>
+  </ul>
+
+  <p><b>2. Hello World 逐行拆解（必考）</b></p>
+  <table>
+    <tr><th>代码</th><th>作用与要点</th></tr>
+    <tr><td><code>#include &lt;iostream&gt;</code></td><td>预处理指令（<code>#</code> 开头），包含标准输入输出流头文件，<code>&lt;&gt;</code> 用于系统头文件；<code>""</code> 用于自定义头文件</td></tr>
+    <tr><td><code>using namespace std;</code></td><td>使用标准命名空间，使 cout / cin / vector 等无需加 <code>std::</code> 前缀；命名空间可防止命名冲突</td></tr>
+    <tr><td><code>int main()</code></td><td>主函数，程序运行的起点与终点；int 表示需向操作系统返回整数值</td></tr>
+    <tr><td><code>cout &lt;&lt; "Hello World" &lt;&lt; endl;</code></td><td>流插入运算符 <code>&lt;&lt;</code> 输出；字符串用双引号；<code>endl</code> 换行<strong>并刷新缓冲区</strong></td></tr>
+    <tr><td><code>return 0;</code></td><td>返回 0 约定表示程序成功正常退出；语句以分号结束</td></tr>
+    <tr><td><code>/* */</code> 与 <code>//</code></td><td>注释：帮助理解和记忆，可出现在程序任何部分</td></tr>
+  </table>
+
+  <p><b>3. 标识符与命名</b></p>
+  <ul>
+    <li>规则：<strong>区分大小写</strong>；首字符必须是字母或下划线；不能与关键字相同；同一作用范围内不能与已有函数或变量同名。</li>
+    <li>常见命名法：匈牙利（<code>int nMathScore</code>）、小驼峰（<code>int mathScore</code>）、帕斯卡/大驼峰（<code>int MathScore</code>）、下划线（<code>int math_score</code>）。</li>
+  </ul>
+
+  <p><b>4. 程序结构与书写风格</b></p>
+  <ul>
+    <li>程序由函数构成，<strong>函数是基本单位</strong>；至少且仅包含一个 <code>main</code> 函数，可有若干其他函数（库函数或自定义函数）。</li>
+    <li>书写格式自由：一行可写多条语句，一条语句可分多行；建议一行一条语句。每条语句和数据声明<strong>必须以分号结尾</strong>。</li>
+    <li>C++ 本身<strong>没有输入输出语句</strong>，由 cin / cout 等标准流对象完成。</li>
+    <li>程序从 main 开始执行，与 main 的位置无关。三种结构：顺序、分支、循环。</li>
+    <li>好风格：使用缩进划分层次、空行分段、适当注释、名称见名知意。</li>
+  </ul>
+
+  <p><b>5. 程序开发过程（编译链接）</b></p>
+  <div class="key">编辑(.cpp/.c) → <b>编译</b>(预处理 #include/#define/#if → 语言分析去注释/语法语义检查 → 汇编成CPU指令 → 优化) → 目标文件(.obj) → <b>连接</b>(重定位、解析引用，链接 .lib) → 可执行文件(.exe) → <b>装载</b>到内存 → <b>运行</b>(从 main 逐条执行)</div>
+  <ul>
+    <li>VS 编译器为 <code>cl.exe</code>；解决方案后缀 <code>.sln</code>，项目后缀 <code>.vcxproj</code>；静态库 <code>.lib</code>，动态库 <code>.dll</code>。</li>
+    <li>常见文件后缀：源代码 <code>.cpp</code>（C 为 <code>.c</code>，C# 为 <code>.cs</code>），头文件 <code>.h/.hpp</code>。</li>
+  </ul>
+
+  <p><b>6. 算法基础</b></p>
+  <ul>
+    <li>公式：<strong>数据结构 + 算法 = 程序</strong>；扩展为 数据结构+算法+程序设计方法+语言工具=程序。</li>
+    <li>算法五特性：<strong>有穷性、确定性、有零个或多个输入、有一个或多个输出、有效性</strong>。</li>
+    <li>表示方法：自然语言、伪代码、流程图、N-S 结构化流程图。</li>
+    <li>流程图图框：起止框、判断框、处理框、输入/输出框、注释框、流向线、连接点。</li>
+    <li>结构化程序设计：自顶向下、逐步求精、模块化；核心是"分而治之"，模块独立性越高、耦合越少越好。缺点：整体性较差、抽象级别低、重用性与可维护性欠佳。</li>
+  </ul>
+
+  <p><b>7. printf / scanf（自学）</b></p>
+  <ul>
+    <li><code>printf(格式字符串, 待打印项...)</code>：格式串中每个待打印项都要有对应的转换说明（<code>%d</code>、<code>%f</code> 等），类型必须匹配。</li>
+    <li><code>scanf</code> 读取基本类型变量时变量名前加 <code>&amp;</code>；读入字符数组（字符串）时<strong>不加</strong> <code>&amp;</code>；用空白分隔字段；<code>%c</code> 会读取包括空白在内的每个字符。</li>
+  </ul>
+
+  <h3 class="pit">二、易错点</h3>
+  <div class="pit-item"><b>① main 写成 Main</b>：C++ 区分大小写，<code>Main</code> / <code>Return</code> 都不被识别，报"无法解析的外部符号"。<span class="fix">→ 必须全小写 <code>main</code>、<code>return</code>。</span></div>
+  <div class="pit-item"><b>② 语句漏分号</b>：如 <code>int length, width</code> 后缺 <code>;</code>。<span class="fix">→ 每条语句和声明结尾都要有分号。</span></div>
+  <div class="pit-item"><b>③ 变量定义错误</b>：<code>int a=3 b=5;</code>（少逗号）、<code>float a=b=10.0;</code>（不能连等初始化）、<code>float 2a=0;</code>（标识符不能以数字开头）。<span class="fix">→ 正确：<code>int a=3, b=5;</code> / <code>float a=10.0, b=10.0;</code>。</span></div>
+  <div class="pit-item"><b>④ scanf 忘记取地址</b>：<code>scanf("%d", a)</code>。 <span class="fix">→ 应为 <code>scanf("%d", &amp;a)</code>；读字符串到数组才不加 &amp;。</span></div>
+  <div class="pit-item"><b>⑤ 把数学乘号直接写进代码</b>：<code>(length+width)×2</code>、<code>length×width</code>。<span class="fix">→ C++ 乘号是星号 <code>*</code>，× 不是合法运算符。</span></div>
+  <div class="pit-item"><b>⑥ 看不见的调试陷阱</b>：一个语法错误常引发多条报错；<strong>从第一条错误开始改</strong>，改一条重新生成再检查。</div>
+</section>
+
+<!-- ==================== 第3章 ==================== -->
+<section class="chapter" id="ch3">
+  <h2><span class="no">第3章</span>数据类型、运算符和表达式</h2>
+
+  <h3>一、核心知识点</h3>
+  <p><b>1. 数据类型体系</b></p>
+  <ul>
+    <li>数据类型分<strong>基本类型</strong>（字符型、整型、实型、逻辑型 bool）与<strong>派生类型</strong>（数组、指针、枚举、结构体、共用体、类类型），另有空类型 void。</li>
+    <li>用 <code>sizeof(类型)</code> 查看字节数（结果<strong>与平台有关</strong>）：</li>
+  </ul>
+  <table>
+    <tr><th>类型</th><th>字节数</th><th>取值范围 / 说明</th></tr>
+    <tr><td>char / unsigned char</td><td>1</td><td>-128~127 / 0~255</td></tr>
+    <tr><td>short [int]</td><td>2</td><td>-32768~32767</td></tr>
+    <tr><td>int / long [int]</td><td>4</td><td>-2147483648 ~ 2147483647</td></tr>
+    <tr><td>long long [int]</td><td>8</td><td>约 ±9.22×10<sup>18</sup></td></tr>
+    <tr><td>float</td><td>4</td><td>±(3.4×10<sup>-38</sup> ~ 3.4×10<sup>38</sup>)，约 6~7 位有效数字</td></tr>
+    <tr><td>double</td><td>8</td><td>±(1.7×10<sup>-308</sup> ~ 1.7×10<sup>308</sup>)，约 15~16 位有效数字</td></tr>
+    <tr><td>long double</td><td>10/12/16</td><td>平台相关</td></tr>
+    <tr><td>bool</td><td>1</td><td>true / false</td></tr>
+  </table>
+  <ul>
+    <li><strong>整数存储：补码</strong>。正数补码=原码；负数补码=反码+1（符号位不变、其余取反再加1）。无符号整数所有位都表示数值。</li>
+    <li><strong>实数存储：IEEE754</strong>。尾数宽度决定精度，阶码宽度决定数值范围。</li>
+  </ul>
+
+  <p><b>2. 常量</b></p>
+  <ul>
+    <li>整型：十进制（39）、八进制前缀 <code>0</code>（012）、十六进制前缀 <code>0x</code>（0x1A）；后缀 <code>L/l</code> 长整型、<code>U/u</code> 无符号（9LL、347LU）。</li>
+    <li>实型：小数形式（5.6、.123、5.6F、5.6L）；指数形式（1e-5、-2.5E+3、3.1415e0L）。</li>
+    <li>逻辑常量：<code>true</code>（转整数为 1）、<code>false</code>（转整数为 0）。</li>
+    <li>字符常量：单引号括起，存 ASCII 码占 1 字节（<code>'a'</code>=97、<code>'A'</code>=65、<code>'0'</code>=48）。转义字符：<code>\n \t \r \b \\ \' \" \0 \ddd \xhh</code>。</li>
+    <li>字符串常量：双引号括起，编译器<strong>自动在末尾加 <code>'\0'</code></strong> 作为结束标志。</li>
+    <li>符号常量 <code>#define PI 3.14159</code>：预处理阶段做文本替换。<strong>C++ 推荐用 const 而非 #define。</strong></li>
+  </ul>
+
+  <p><b>3. 变量</b></p>
+  <ul>
+    <li>先定义后使用，有名字、类型和值；定义形式 <code>数据类型 变量名表;</code>。</li>
+    <li>初始化四种写法：<code>int n1=23;</code>、<code>int n2(23);</code>、<code>int n3{23};</code>（列表初始化，可防窄化转换）、<code>auto y=5;</code>（自动类型推断）。</li>
+    <li><code>const int a=3;</code>（或 <code>int const a=3;</code>）：常变量，<strong>定义时必须初始化</strong>，之后只读不可改。</li>
+    <li><strong>引用</strong> <code>int&amp; ra = x;</code>：是目标变量的别名，<strong>必须初始化</strong>，不占额外内存，绑定后不可改指向；常引用 <code>const int&amp; rc=y;</code> 只读不可改目标。</li>
+    <li>典型现象：溢出（<code>short x=50*50*50</code> 溢出，改用 int）；float 有效位数有限导致精度丢失。</li>
+  </ul>
+
+  <p><b>4. 运算符与表达式（优先级 15 级）</b></p>
+  <table>
+    <tr><th>类别</th><th>运算符与要点</th></tr>
+    <tr><td>算术</td><td><code>+ - * / %</code>；两整数相除取整数（3/5=0）；<code>%</code> 两侧必须为整型；乘号不能省略</td></tr>
+    <tr><td>赋值</td><td><code>=</code> 右结合（a=b=c=10）；复合赋值 <code>+= -= *= /= %= &lt;&lt;= &gt;&gt;= &amp;= ^= |=</code>，如 <code>x*=y+8</code> 等价于 x=x*(y+8)</td></tr>
+    <tr><td>自增自减</td><td><code>++i</code> 先加后用；<code>i++</code> 先用后加；<code>--</code> 同理。建议拆成两条语句更清晰</td></tr>
+    <tr><td>关系</td><td><code>&lt; &lt;= &gt; &gt;= == !=</code>，结果为 true(1)/false(0)</td></tr>
+    <tr><td>逻辑</td><td><code>&amp;&amp; || !</code>；<strong>短路原则</strong>：++x&amp;&amp;++y 中若 x 为 0 则 ++y 不执行；++a||++b 中 a 非零则 ++b 不执行</td></tr>
+    <tr><td>位运算</td><td><code>~ &lt;&lt; &gt;&gt; &amp; ^ |</code>；左移相当于 ×2<sup>n</sup>，右移高位补符号位或 0；注意溢出</td></tr>
+    <tr><td>条件</td><td><code>exp1 ? exp2 : exp3</code>，唯一三目运算符，右结合</td></tr>
+    <tr><td>逗号</td><td><code>表达式1, 表达式2, ...</code>，自左至右求值，<strong>整个表达式的值是最后一个</strong>。注意与"逗号分隔符"区别</td></tr>
+    <tr><td>sizeof</td><td>求类型或表达式结果在内存中所占字节数</td></tr>
+  </table>
+  <div class="note">结合性速记：单目、条件、赋值类運算符<strong>右结合</strong>（自右至左），其余多为左结合；括号可改变优先级。</div>
+
+  <p><b>5. 类型转换</b></p>
+  <ul>
+    <li>赋值自动转换：实数→整型<strong>舍弃小数（不四舍五入）</strong>；整数→实型数值不变；高精度→低精度注意溢出；长字节→短字节<strong>截取低位</strong>；短无符号→长整型前面补 0；短有符号→长整型做<strong>符号位扩展</strong>；有符号→同长无符号<strong>原样照搬</strong>（<code>short b=-1</code> → <code>unsigned short a=65535</code>）。</li>
+    <li>混合运算自动转换：<strong>向高精度类型转换</strong>（char/short→int→unsigned→long→float→double）。</li>
+    <li>强制转换 <code>double(a)</code>、<code>int(3.2+5.4)=8</code>：<strong>临时性转换，不改变变量原有类型</strong>。</li>
+  </ul>
+
+  <p><b>6. C++ 标准库</b></p>
+  <ul>
+    <li>组成：STL 标准模板库；I/O（<code>&lt;iostream&gt;</code> cin/cout/cerr、<code>&lt;fstream&gt;</code>）；数值计算（<code>&lt;cmath&gt;</code>、<code>&lt;numeric&gt;</code>）；字符串（<code>&lt;string&gt;</code>/<code>&lt;cstring&gt;</code>）；时间（<code>&lt;chrono&gt;</code>/<code>&lt;ctime&gt;</code>）；并发（<code>&lt;thread&gt;</code>/<code>&lt;mutex&gt;</code>/<code>&lt;atomic&gt;</code>）；工具（<code>&lt;utility&gt;</code>、<code>&lt;cstdlib&gt;</code>）。</li>
+    <li>常用数学函数：<code>abs</code>（整型绝对值）、<code>fabs</code>、<code>sqrt</code>、<code>exp</code>、<code>log</code>(ln)、<code>log10</code>(lg)、<code>pow(x,y)</code>、<code>sin/cos/tan</code>（参数为弧度）、<code>asin/acos/atan</code>。</li>
+  </ul>
+
+  <h3 class="pit">二、易错点</h3>
+  <div class="pit-item"><b>① "x" 与 'x' 混淆</b>：<code>"x"</code> 是字符串（多一个 <code>'\0'</code>，占 2 字节），<code>'x'</code> 是字符（占 1 字节）。<span class="fix">→ 字符用单引号，字符串用双引号。</span></div>
+  <div class="pit-item"><b>② 指数形式写错</b>：<code>e+5</code>、<code>4.56e</code> 都是错误写法。<span class="fix">→ e 前后都必须有数字，如 <code>1e-5</code>。</span></div>
+  <div class="pit-item"><b>③ 连等初始化</b>：<code>double x1=y1=2.56;</code> 错误。<span class="fix">→ 分别初始化 <code>double x1=2.56, y1=2.56;</code>。</span></div>
+  <div class="pit-item"><b>④ const 定义时不初始化</b>：<code>const int a; a=3;</code> 错误。<span class="fix">→ 必须 <code>const int a=3;</code>。</span></div>
+  <div class="pit-item"><b>⑤ 引用使用错误</b>：引用不初始化；或 <code>int&amp; ra=x;</code> 后又写 <code>int&amp; ra=y;</code>；或 <code>const int&amp; rc=y; rc=20;</code>。<span class="fix">→ 引用必须初始化且绑定不可改；常引用不可通过它修改目标。</span></div>
+  <div class="pit-item"><b>⑥ 整数除法与取模</b>：<code>3/5=0</code>（不是 0.6）；<code>7%4=3</code>；<code>%</code> 不能用于浮点数。<span class="fix">→ 要小数结果须先转浮点，如 <code>3.0/5</code>。</span></div>
+  <div class="pit-item"><b>⑦ 关系运算符连写</b>：<code>5&gt;3&gt;2</code> 为 false（左结合：先算 5&gt;3 得 1，再算 1&gt;2 得 0）。<span class="fix">→ 用逻辑与连接：<code>5&gt;3 &amp;&amp; 3&gt;2</code>。</span></div>
+  <div class="pit-item"><b>⑧ == 写成 =</b>：<code>a==8</code>（比较）与 <code>a=8</code>（赋值）完全不同，后者还会改变 a 的值。<span class="fix">→ 条件判断一律用双等号。</span></div>
+  <div class="pit-item"><b>⑨ 自增自减顺序</b>：<code>b=++a</code>（b=4,a=4）与 <code>y=x++</code>（y=3,x=4）结果不同。<span class="fix">→ 前置先变后用，后置先用后变；复杂时拆成两条语句。</span></div>
+  <div class="pit-item"><b>⑩ 短路副作用</b>：依赖 <code>&amp;&amp;</code> / <code>||</code> 右侧表达式被执行（如 ++y）会落空。<span class="fix">→ 不要在逻辑表达式中放置有副作用的语句。</span></div>
+  <div class="pit-item"><b>⑪ 逗号表达式与逗号分隔符</b>：<code>a=3*5, a*4</code> 整个表达式值为 60，但 a 的值是 15。<span class="fix">→ 变量声明中的逗号是分隔符，不是逗号运算符。</span></div>
+  <div class="pit-item"><b>⑫ 符号扩展与截取</b>：<code>char c2=250; short i2=c2;</code> 得 -6（符号扩展）；<code>char c=289</code> 截断低位得 33；<code>short b=-1</code> 转无符号得 65535。<span class="fix">→ 注意有/无符号和字节长度变化时的位模式。</span></div>
+  <div class="pit-item"><b>⑬ 强制转换的误解</b>：认为 <code>int(3.2)</code> 会把变量变成整型。<span class="fix">→ 转换是临时的，原变量类型不变。</span></div>
+</section>
+
+<!-- ==================== 第4章 ==================== -->
+<section class="chapter" id="ch4">
+  <h2><span class="no">第4章</span>程序流程控制</h2>
+
+  <h3>一、核心知识点</h3>
+  <p><b>1. 三种基本结构</b>：顺序、分支、循环。所有程序都由这三种结构搭建；<strong>顺序是内建结构</strong>。阅读程序时先判断当前属于哪种结构。</p>
+
+  <p><b>2. 分支结构</b></p>
+  <table>
+    <tr><th>形式</th><th>语法 / 要点</th></tr>
+    <tr><td>单分支 if</td><td><code>if (条件) { 语句; }</code> 只在条件成立时执行，否则跳过</td></tr>
+    <tr><td>双分支 if-else</td><td><code>if (条件) {A} else {B}</code>；两条路径应互斥且覆盖全部情况</td></tr>
+    <tr><td>多分支 else-if</td><td><code>if()…else if()…else…</code>；适合区间判断；规则从更具体/更严格开始；一旦某条件成立，后续分支不再判断；逐个判断，效率较低</td></tr>
+    <tr><td>条件运算符 ?:</td><td><code>maxValue = a &gt; b ? a : b;</code> 适合简短二选一赋值，不适合复杂流程；可读性优先</td></tr>
+    <tr><td>switch-case</td><td><code>switch(表达式){case 常量: 语句; break; ... default: ...}</code>；case 标签必须是<strong>整型或字符型常量表达式</strong>；跳转地址编译期确定，效率高；适合菜单、星期、月份、状态码等离散值</td></tr>
+  </table>
+  <ul>
+    <li>条件可以是 bool（true/false），也兼容 C 的"零/非零、空指针/非空指针、空字符/非空字符"。</li>
+    <li>每个分支默认只执行一条语句；多条语句必须用 <code>{ }</code> 组成复合语句。</li>
+    <li><strong>贯穿（fall-through）</strong>：case 后没有 break 会继续执行后续 case，直到遇到 break 或 switch 结束；可用于多个 case 共享逻辑（如 4/6/9/11 月同为 30 天）；非有意设计时应写 break。</li>
+    <li><strong>守卫条件</strong>：先用 if 拦截非法输入（如 <code>score&lt;0 || score&gt;100</code> 立即返回），减少深层嵌套。</li>
+    <li>选择标准：范围/复合条件优先 if-else-if；单一离散值优先 switch；分支少时可读性比微小性能差异更重要。</li>
+  </ul>
+
+  <p><b>3. 循环结构（三要素：初始化、条件、更新）</b></p>
+  <table>
+    <tr><th>循环</th><th>语法与执行顺序</th><th>特点</th></tr>
+    <tr><td>while</td><td><code>while(条件){循环体}</code>；先判断条件再执行</td><td>入口条件循环，条件初为 false 则<strong>一次也不执行</strong>；适合次数不确定</td></tr>
+    <tr><td>do-while</td><td><code>do{循环体}while(条件);</code>；先执行再判断</td><td>出口条件循环，<strong>至少执行一次</strong>；末尾分号不可少；适合菜单、输入校验</td></tr>
+    <tr><td>for</td><td><code>for(表达式1; 表达式2; 表达式3){循环体}</code>；初始化→条件→循环体→更新→条件</td><td>使用频率最高，适合次数明确或按序遍历；圆括号后不能有分号</td></tr>
+  </table>
+  <ul>
+    <li>for 的三个表达式都可省略，但<strong>分号不能省</strong>；<code>for(;;)</code> 为死循环；省略表达式2 相当于条件恒真；for 可等价转换为 while（不能转为 do-while）。表达式1/3 可是逗号表达式。</li>
+    <li>循环控制方式：①<strong>计数器控制</strong>（确定循环，次数已知，如 10 个学生求平均）；②<strong>标记值控制</strong>（不确定循环，遇标记值如 -1 结束，标记值不能与正常数据混淆）。</li>
+    <li><strong>嵌套循环</strong>：外层管"行"，内层管"列"；总执行次数通常是各层次数的乘积；常用于表格、矩阵、图案、九九乘法表。</li>
+    <li>避免除 0（"致命"错误会使程序崩溃）：统计平均分时须先判断计数器不为 0。</li>
+  </ul>
+
+  <p><b>4. 循环控制语句</b></p>
+  <ul>
+    <li><code>break</code>：立即结束<strong>当前最内层</strong>循环，执行循环后的第一条语句；多层跳出可用布尔标记、函数 return 或封装。</li>
+    <li><code>continue</code>：跳过本轮剩余语句，直接进入下一轮。while/do-while 中直接测试条件；for 中<strong>先执行表达式 3</strong>再测试条件。<strong>while 中若更新语句在 continue 之后会被跳过，导致死循环。</strong></li>
+    <li><code>goto</code>：可配合 if 构成循环或从多层嵌套跳出，但破坏结构化、难以跟踪，<strong>现代 C++ 不推荐使用</strong>，重点在于读懂遗留代码。</li>
+  </ul>
+
+  <p><b>5. 结构化算法</b></p>
+  <ul>
+    <li>算法五特性：确定性、可行性、有穷性、有输入、有输出。</li>
+    <li>描述方式：文字、流程图、伪代码、高级语言。伪代码先表达逻辑不被语法干扰；流程图看清路径与回路。</li>
+    <li>结构化程序：<strong>单入口、单出口</strong>，不存在基本结构之间的任意跳转；由三种基本结构组成，便于编写、阅读、修改和维护。</li>
+    <li>自顶向下、逐步求精、模块化（分而治之），模块独立性越强、耦合越少越好。</li>
+    <li>面向对象 OOP = 对象 + 类 + 继承 + 多态 + 消息，核心是类和对象。</li>
+  </ul>
+
+  <h3 class="pit">二、易错点</h3>
+  <div class="pit-item"><b>① 条件中 == 写成 =</b>：<code>if(score = 90)</code> 变成赋值，条件恒为"真"。<span class="fix">→ 比较必须用 <code>==</code>。</span></div>
+  <div class="pit-item"><b>② 边界遗漏</b>：<code>if(score&gt;60)</code> 未覆盖 60 分；输入 101 或 -5 未处理。<span class="fix">→ 画互斥区间，先验输入范围，测试边界值与异常值。</span></div>
+  <div class="pit-item"><b>③ 多分支顺序错误</b>：区间判断把宽泛条件写在前面会导致后续分支失效。<span class="fix">→ 规则从更严格/更具体的条件开始。</span></div>
+  <div class="pit-item"><b>④ 分支多条语句漏花括号</b>：if / else 后只控制紧邻的一条语句。<span class="fix">→ 多条语句必须用 <code>{ }</code> 括起来。</span></div>
+  <div class="pit-item"><b>⑤ switch 漏 break 导致贯穿</b>：输出包含不应执行的下一分支。<span class="fix">→ 非有意共享逻辑时每个 case 末尾写 break；调试时关注多输出。</span></div>
+  <div class="pit-item"><b>⑥ while 后误加分号</b>：<code>while(i&lt;=100);</code> 分号是空语句，成为循环体，循环变量不变→死循环（<strong>无语法错误但逻辑错误</strong>）。<span class="fix">→ 圆括号后不加分号。</span></div>
+  <div class="pit-item"><b>⑦ while 循环体漏花括号</b>：只有第一条语句属于循环体，i++ 在外，循环永不结束。<span class="fix">→ 循环体即使一条语句也建议加 <code>{ }</code>。</span></div>
+  <div class="pit-item"><b>⑧ do-while 忘写末尾分号</b>：<code>}while(i&lt;=100)</code> 后无 <code>;</code> 导致语法错误无法编译。<span class="fix">→ <code>while(条件);</code> 分号必有。</span></div>
+  <div class="pit-item"><b>⑨ do-while 复合语句漏花括号</b>：语法错误无法编译。<span class="fix">→ 循环体加 <code>{ }</code>。</span></div>
+  <div class="pit-item"><b>⑩ for 后误加分号</b>：<code>for(...);</code> 空语句作循环体，死循环（无语法错误）。<span class="fix">→ for 圆括号后不加分号。</span></div>
+  <div class="pit-item"><b>⑪ while 与 do-while 混淆</b>：同一输入结果不同——输入 3 时 while 输出"0,3"（一次未执行），do-while 输出"3,4"（执行一次）；输入 1 时两者相同。<span class="fix">→ 依据业务是否要求"先做一次"来选择。</span></div>
+  <div class="pit-item"><b>⑫ continue 跳过更新语句</b>：<code>if(i==5) continue;</code> 在 ++i 之前会跳过更新，造成死循环。<span class="fix">→ 先更新 i 再 continue，或把更新放进 for 的表达式3。</span></div>
+  <div class="pit-item"><b>⑬ break 只跳出一层</b>：嵌套循环中内层 break 不影响外层。<span class="fix">→ 用 flag 标记、return 或封装函数。</span></div>
+  <div class="pit-item"><b>⑭ 字符范围链式比较</b>：<code>'a' &lt;= ch &lt;= 'z'</code> 恒为真（左结合先得 0/1 再与 'z' 比较）。<span class="fix">→ 写成 <code>ch&gt;='a' &amp;&amp; ch&lt;='z'</code>。</span></div>
+  <div class="pit-item"><b>⑮ 被 0 除</b>：无有效成绩时 count=0 仍做除法会崩溃。<span class="fix">→ 先判断 <code>count&gt;0</code> 再计算平均值。</span></div>
+  <div class="pit-item"><b>⑯ off-by-one（差一位）</b>：循环次数、结束后的变量值易错，如 <code>for(i=0;i&lt;5;i+=2)</code> 执行 3 次、结束后 i=6。<span class="fix">→ 手工跟踪首轮、末轮与结束后的值，用表格记录。</span></div>
+</section>
+
+<!-- ==================== 速查表 ==================== -->
+<section class="chapter quick" id="quick">
+  <h2>跨章节高频易错速查表</h2>
+  <table>
+    <tr><th>错误写法</th><th>问题</th><th>正确做法</th></tr>
+    <tr><td><code>Main()</code> / <code>Return 0</code></td><td>大小写错误，无法解析外部符号</td><td><code>main()</code> / <code>return 0;</code></td></tr>
+    <tr><td><code>int a=3 b=5;</code></td><td>变量间漏逗号</td><td><code>int a=3, b=5;</code></td></tr>
+    <tr><td><code>scanf("%d", a)</code></td><td>漏取地址符</td><td><code>scanf("%d", &amp;a)</code></td></tr>
+    <tr><td><code>a = 8</code> 当比较用</td><td>变成赋值，条件恒真</td><td><code>a == 8</code></td></tr>
+    <tr><td><code>3/5</code> 期望 0.6</td><td>整数相除取整</td><td><code>3.0/5</code></td></tr>
+    <tr><td><code>5&gt;3&gt;2</code></td><td>左结合得 false</td><td><code>5&gt;3 &amp;&amp; 3&gt;2</code></td></tr>
+    <tr><td><code>"x"</code> 当字符用</td><td>字符串多 <code>'\0'</code></td><td>字符用 <code>'x'</code></td></tr>
+    <tr><td><code>const int a; a=3;</code></td><td>const 未初始化</td><td><code>const int a=3;</code></td></tr>
+    <tr><td><code>while(x&lt;=100);</code></td><td>空语句成循环体→死循环</td><td>去掉分号并加 <code>{ }</code></td></tr>
+    <tr><td><code>for(...);</code></td><td>同上，死循环</td><td>去掉分号</td></tr>
+    <tr><td><code>do{...}while(...)</code></td><td>漏末尾分号，编译失败</td><td><code>while(...);</code></td></tr>
+    <tr><td>continue 在 ++i 之前</td><td>跳过更新→死循环</td><td>先更新再 continue</td></tr>
+    <tr><td>case 后无 break</td><td>贯穿执行后续分支</td><td>加 break（有意共享除外）</td></tr>
+    <tr><td><code>'a'&lt;=ch&lt;='z'</code></td><td>恒为真</td><td><code>ch&gt;='a'&amp;&amp;ch&lt;='z'</code></td></tr>
+    <tr><td>count=0 时做除法</td><td>除零崩溃</td><td>先判断 <code>count&gt;0</code></td></tr>
+  </table>
+  <div class="note"><b>复习口诀：</b>分号别多也别少，比较记得双等号；整数除法会取整，短路副作用要警惕；循环三要素齐全（初始化、条件、更新），首轮末轮手动算；switch 贯穿查 break，边界异常先守卫。</div>
+</section>
+
+<footer>依据 C++ 课程组《第2章 程序设计高级语言C++》《第3章 数据类型、运算符和表达式》《第4章 程序流程控制》课件整理 · 供复习参考</footer>
+
+</div>
+</body>
+</html>
