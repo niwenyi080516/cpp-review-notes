@@ -71,6 +71,12 @@
   details.ans .abd{margin-top:6px;background:#fff;border:1px dashed #d8cff0;border-radius:6px;
     padding:8px 12px;font-size:14px;color:#444}
   details.ans .abd b{color:var(--green)}
+  .exam{margin-top:24px}
+  .exam h3.exam-title{color:#1d4ed8}
+.examcard{background:#f5f9ff;border:1px solid #cfe0fb;border-radius:10px;padding:12px 16px;margin:10px 0}
+.src{display:inline-block;background:#1d4ed8;color:#fff;font-size:11px;padding:1px 8px;border-radius:99px;margin-right:8px}
+.kp{display:inline-block;background:#eef4ff;color:#2563eb;font-size:11px;padding:1px 8px;border-radius:99px}
+.examcard ol.opts li{font-size:14px}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:30px}
   .back{display:inline-block;margin-top:10px;color:var(--sub);font-size:13px;text-decoration:none}
   @media print{body{background:#fff}.toc{display:none}section.chapter{box-shadow:none;break-inside:avoid}}
@@ -196,6 +202,14 @@
     <ol class="opts"><li>n</li><li>n-1</li><li>n/2</li><li>n*n</li></ol>
     <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br>冒泡排序共进行 n-1 趟，第 i 趟比较 n-i-1 次；选择排序同样需要 n-1 趟。</div></details></div>
   </div>
+  <div class="exam">
+  <h3 class="exam-title">四、真题链接（武大期末 / 期中）· 对应本章知识点</h3>
+  <div class="examcard"><div class="stem"><span class="src">武大真题汇编</span><span class="kp">对应知识点：数组下标范围</span><br><code>int a[5];</code> 则 a 的有效下标范围是（　）。</div><ol class="opts"><li>0—4</li><li>1—5</li><li>0—5</li><li>1—4</li></ol><details class="ans"><summary>查看真题答案与解析</summary><div class="abd"><b>答案：A</b><br>数组下标从 0 开始，长度为 5 时下标为 0~4；a[5] 越界。</div></details></div>
+  <div class="examcard"><div class="stem"><span class="src">武大真题汇编</span><span class="kp">对应知识点：strcmp 字符串比较</span><br>比较两个字符串的内容是否相等，应使用（　）。</div><ol class="opts"><li>strcmp</li><li>==</li><li>!=</li><li>compare</li></ol><details class="ans"><summary>查看真题答案与解析</summary><div class="abd"><b>答案：A</b><br>数组名/指针的 == 比较的是地址而非内容；字符串内容比较须用 &lt;cstring&gt; 的 strcmp。</div></details></div>
+  <div class="examcard"><div class="stem"><span class="src">武大2016-17期末A</span><span class="kp">对应知识点：strcat 字符串连接</span><br>完成字符串连接的库函数是（　）。</div><details class="ans"><summary>查看真题答案与解析</summary><div class="abd"><b>答案：strcat()</b><br>strcat(目标, 源) 把源字符串连接到目标末尾；注意目标数组必须足够大以容纳结果和 '\0'。</div></details></div>
+  <div class="examcard"><div class="stem"><span class="src">武大真题汇编</span><span class="kp">对应知识点：指针与字符串长度</span><br><code>char s[]="hello"; char *p=s; while(*p) p++; printf("%d",p-s);</code> 的输出是（　）。</div><details class="ans"><summary>查看真题答案与解析</summary><div class="abd"><b>答案：5</b><br>p 一直后移到 '\0' 处，p-s 即两指针间元素个数，等于字符串长度 5（不含 '\0'）。</div></details></div>
+  <div class="examcard"><div class="stem"><span class="src">武大2023期中</span><span class="kp">对应知识点：数组 + 冒泡 / 去重（编程真题）</span><br>编程真题：输入两组各不超过 20 个的整数，合并后去重并按从小到大输出。关键步骤是什么？</div><details class="ans"><summary>查看真题答案与解析</summary><div class="abd"><b>答案：合并→排序→去重</b><br>先把两数组拷入 c；用插入/冒泡排序使有序；输出时跳过与前一个相同的元素（if(c[i]==c[i-1]) continue;）即可去重。</div></details></div>
+  </div>
 </section>
 
 <!-- ==================== 第6章 ==================== -->
@@ -283,6 +297,15 @@
   <div class="q"><div class="stem"><span class="lvl m">中档</span>9. 若有全局变量 <code>int a=3;</code>，函数内又定义 <code>int a=8;</code>，则函数内使用 a 时（　）。</div>
     <ol class="opts"><li>使用全局的 3</li><li>使用局部的 8</li><li>编译错误</li><li>结果不确定</li></ol>
     <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br>局部变量与全局变量同名时局部变量优先（遮蔽全局）；不同函数中的同名局部变量互不干扰。</div></details></div>
+  </div>
+  <div class="exam">
+  <h3 class="exam-title">五、真题链接（武大期末 / 期中）· 对应本章知识点</h3>
+  <div class="examcard"><div class="stem"><span class="src">武大2016-17期末A</span><span class="kp">对应知识点：递归函数</span><br>递归函数 <code>fib(g)</code>：g=0 返回0，g=1或2 返回1，否则返回 fib(g-1)+fib(g-2)。调用 fib(7) 的结果是（　）。</div><details class="ans"><summary>查看真题答案与解析</summary><div class="abd"><b>答案：13</b><br>斐波那契数列：0,1,1,2,3,5,8,13…，fib(7)=13。递归须有终止条件（g=0,1,2）。</div></details></div>
+  <div class="examcard"><div class="stem"><span class="src">武大2016-17期末A</span><span class="kp">对应知识点：全局变量与静态变量</span><br>在 C 语言中，（　）变量和（　）变量在程序一开始执行就被分配内存，直到程序结束才释放。</div><details class="ans"><summary>查看真题答案与解析</summary><div class="abd"><b>答案：全局变量、静态（局部静态）变量</b><br>二者都存放在静态存储区，程序启动时分配、结束时释放；静态局部变量仍只在其函数内可见。</div></details></div>
+  <div class="examcard"><div class="stem"><span class="src">武大2019期末</span><span class="kp">对应知识点：改错：累乘初值与循环条件</span><br>程序片段从 1 乘到 50：<code>long int s=0; for(int i=1;i!=51;i++) s*=i;</code>，指出 2 个错误和 1 个稳定性隐患。</div><details class="ans"><summary>查看真题答案与解析</summary><div class="abd"><b>答案：①s 初值应为 1（为 0 则结果恒为 0）；②循环条件应为 i&lt;=50 而非 i!=51；③隐患：50! 远超 long 范围会溢出，应改用更大的数据类型</b><br>累乘/累加问题的三要素：正确的初值、正确的终止条件、足够大的结果类型。</div></details></div>
+  <div class="examcard"><div class="stem"><span class="src">武大2020期末</span><span class="kp">对应知识点：短路求值</span><br>设 <code>int m=n=a=b=8;</code>，执行 <code>(m=a&gt;b)&amp;&amp;(n=a&gt;=b)</code> 后 m、n 的值是（　）。</div><details class="ans"><summary>查看真题答案与解析</summary><div class="abd"><b>答案：m=0，n=8</b><br>a=b=8：a&gt;b 为假→m=0；&amp;&amp; 左操作数为假发生短路，右侧 (n=a&gt;=b) 不执行，n 保持 8。</div></details></div>
+  <div class="examcard"><div class="stem"><span class="src">武大2020期末</span><span class="kp">对应知识点：static 的作用</span><br>说明在函数内的局部变量、类的数据成员、类的成员函数前加 static 的作用。</div><details class="ans"><summary>查看真题答案与解析</summary><div class="abd"><b>答案：局部变量：延长生存期至整个程序，只赋初值一次；数据成员：全类共享一份；成员函数：属于类而非对象，无 this 指针</b><br>static 在不同位置含义不同，核心是「属于整体而非个体」。</div></details></div>
+  <div class="examcard"><div class="stem"><span class="src">武大2023期中</span><span class="kp">对应知识点：函数返回值类型</span><br><code>double fun(){ int n; ... return n; }</code> 该函数的返回值类型是（　）。</div><ol class="opts"><li>int</li><li>double</li><li>void</li><li>不确定</li></ol><details class="ans"><summary>查看真题答案与解析</summary><div class="abd"><b>答案：B</b><br>返回值类型由函数定义时的类型标识符决定（double），return 的 int 值会自动转换为 double 返回。</div></details></div>
   </div>
 </section>
 
@@ -383,6 +406,16 @@
     <ol class="opts"><li>delete p;</li><li>delete[] p;</li><li>free(p);</li><li>delete p[5];</li></ol>
     <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br>new 与 delete 必须配对：单个对象用 <code>delete p;</code>，数组必须用 <code>delete[] p;</code>，方括号内为空。</div></details></div>
   </div>
+  <div class="exam">
+  <h3 class="exam-title">五、真题链接（武大期末 / 期中）· 对应本章知识点</h3>
+  <div class="examcard"><div class="stem"><span class="src">武大真题汇编</span><span class="kp">对应知识点：指针与数组元素</span><br>指针 p 指向数组首元素，则 <code>*(p+2)</code> 表示（　）。</div><ol class="opts"><li>第 3 个元素</li><li>第 2 个元素</li><li>地址</li><li>数组长度</li></ol><details class="ans"><summary>查看真题答案与解析</summary><div class="abd"><b>答案：A</b><br>p 指向 a[0]，p+2 偏移两个基类型单位指向 a[2]，即第 3 个元素。</div></details></div>
+  <div class="examcard"><div class="stem"><span class="src">武大真题汇编</span><span class="kp">对应知识点：传址调用</span><br>函数中要修改实参的值，应传递（　）。</div><ol class="opts"><li>地址</li><li>值</li><li>常量</li><li>表达式</li></ol><details class="ans"><summary>查看真题答案与解析</summary><div class="abd"><b>答案：A</b><br>值传递只改副本，无法影响实参；传递地址（指针）或引用才能修改实参本身。</div></details></div>
+  <div class="examcard"><div class="stem"><span class="src">武大2016-17期末A</span><span class="kp">对应知识点：void* 指针</span><br>定义指针变量时，<code>void *</code> 类型表明指针（　）。</div><ol class="opts"><li>指向对象的类型未知</li><li>不指向任何对象</li><li>指向整型对象</li><li>指向 char 型对象</li></ol><details class="ans"><summary>查看真题答案与解析</summary><div class="abd"><b>答案：A</b><br>void* 是通用指针，可指向任意类型对象，但不能直接解引用或做算术运算，须先强制类型转换。</div></details></div>
+  <div class="examcard"><div class="stem"><span class="src">武大2016-17期末A</span><span class="kp">对应知识点：指针数组 vs 数组指针</span><br>设 <code>int a[3][4], *p[3];</code> 以下赋值正确的是（　）。</div><ol class="opts"><li>p=a[0];</li><li>p[1]=a;</li><li>p[1]=a[2];</li><li>p=a;</li></ol><details class="ans"><summary>查看真题答案与解析</summary><div class="abd"><b>答案：C</b><br>p 是指针数组（元素是 int*），a[2] 是第 3 行的首地址（int*），可赋给 p[1]；a 是数组指针类型不匹配。</div></details></div>
+  <div class="examcard"><div class="stem"><span class="src">武大2016-17期末A</span><span class="kp">对应知识点：数组指针的定义</span><br>定义 <code>int (*ptr)[5];</code> 中 ptr 是（　）。</div><details class="ans"><summary>查看真题答案与解析</summary><div class="abd"><b>答案：指向一维数组的指针（数组指针）</b><br>圆括号使 * 先与 ptr 结合：ptr 是指针，指向含 5 个 int 的一维数组。若写成 int *ptr[5] 则是指针数组，含义完全不同。</div></details></div>
+  <div class="examcard"><div class="stem"><span class="src">武大真题汇编</span><span class="kp">对应知识点：动态内存分配</span><br>C 语言中动态申请内存的函数是（　）。</div><ol class="opts"><li>malloc</li><li>printf</li><li>strlen</li><li>abs</li></ol><details class="ans"><summary>查看真题答案与解析</summary><div class="abd"><b>答案：A</b><br>malloc(size) 在堆上申请指定字节数并返回首地址（void* 需强转）；用完必须 free，C++ 中推荐 new/delete。</div></details></div>
+  <div class="examcard"><div class="stem"><span class="src">武大2019期末</span><span class="kp">对应知识点：指针相减</span><br><code>char s[50]="The C++ Programming Language!"; short *p1=(short*)(s+4), *p2=(short*)(s+20);</code> 则 p2-p1 的值是（　）。</div><details class="ans"><summary>查看真题答案与解析</summary><div class="abd"><b>答案：8</b><br>两 short 指针地址相差 (s+20)-(s+4)=16 个 char 即 16 字节；指针相减结果是相隔的「基类型个数」：16/sizeof(short)=16/2=8。</div></details></div>
+  </div>
 </section>
 
 <!-- ==================== 第8章 ==================== -->
@@ -481,6 +514,13 @@
   <div class="q"><div class="stem"><span class="lvl m">中档</span>9. 与 C 语言相比，C++ 结构体的新特性是（　）。</div>
     <ol class="opts"><li>成员必须是基本类型</li><li>可以包含成员函数</li><li>不能定义数组成员</li><li>必须使用 typedef</li></ol>
     <details class="ans"><summary>查看答案与解析</summary><div class="abd"><b>答案：B</b><br>C++ 结构体除成员变量外还可以有成员函数，调用如 <code>dt.show();</code>；C 的结构体只能含数据成员。</div></details></div>
+  </div>
+  <div class="exam">
+  <h3 class="exam-title">四、真题链接（武大期末 / 期中）· 对应本章知识点</h3>
+  <div class="examcard"><div class="stem"><span class="src">武大真题汇编</span><span class="kp">对应知识点：结构体成员访问运算符</span><br>结构体变量成员的访问运算符是（　）。</div><ol class="opts"><li>.</li><li>[]</li><li>()</li><li>::</li></ol><details class="ans"><summary>查看真题答案与解析</summary><div class="abd"><b>答案：A</b><br>结构体变量用 "." 访问成员；指向结构体的指针用 "-&gt;" 访问，二者不要混用。</div></details></div>
+  <div class="examcard"><div class="stem"><span class="src">武大2016-17期末A</span><span class="kp">对应知识点：typedef 定义类型别名</span><br><code>typedef int A[12];</code> 的作用是（　）。</div><details class="ans"><summary>查看真题答案与解析</summary><div class="abd"><b>答案：定义类型名 A，表示类型 int[12]</b><br>typedef 为已有类型起别名，并未创建新类型；此后可用 A 声明含 12 个 int 的数组。</div></details></div>
+  <div class="examcard"><div class="stem"><span class="src">武大2023期中</span><span class="kp">对应知识点：结构体作函数参数（引用传递）</span><br>大结构体作参数时，把 <code>void fun(const Student s)</code> 改为 <code>const Student &amp;s</code> 效率更高，原因是（　）。</div><details class="ans"><summary>查看真题答案与解析</summary><div class="abd"><b>答案：传引用时形参不必复制实参副本，省去大结构体复制的时间与空间</b><br>按值传整个结构体会复制全部成员；传引用只传地址。若不允许修改实参，用 const 引用。</div></details></div>
+  <div class="examcard"><div class="stem"><span class="src">武大2016-17期末A</span><span class="kp">对应知识点：结构体与指针（链表结点）</span><br>设计链表结点类型时，为何可以包含指向自身的指针而不能包含自身实例？</div><details class="ans"><summary>查看真题答案与解析</summary><div class="abd"><b>答案：包含自身实例会无限嵌套、大小无法确定；指针大小固定，可以指向同类型的另一个结点</b><br>这是结构体自引用的经典用法，struct Node{ int data; struct Node *next; }; 是链表的基础。</div></details></div>
   </div>
 </section>
 
